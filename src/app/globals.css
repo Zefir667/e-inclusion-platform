@@ -1,0 +1,307 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-shadow: var(--primary-shadow);
+  --color-primary-foreground: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-accent-shadow: var(--accent-shadow);
+  --color-accent-foreground: var(--accent-fg);
+  --color-warning: var(--warning);
+  --color-warning-shadow: var(--warning-shadow);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-fg);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-fg);
+  --color-border-color: var(--border-clr);
+  --font-sans: var(--font-nunito);
+}
+
+/* ========================================
+   LIGHT THEME (default) - Duolingo Pastel Style
+   ======================================== */
+:root {
+  --background: #f7f9fc;
+  --foreground: #374151; /* Dark gray, easier on eyes than pure black */
+  --primary: #1cb0f6; /* Playful blue */
+  --primary-shadow: #1899d6;
+  --primary-fg: #ffffff;
+  --accent: #58cc02; /* Playful green */
+  --accent-shadow: #46a302;
+  --accent-fg: #ffffff;
+  --warning: #ffc800; /* Warm yellow/orange */
+  --warning-shadow: #e5b400;
+  --card: #ffffff;
+  --card-fg: #374151;
+  --muted: #e5e7eb;
+  --muted-fg: #6b7280;
+  --border-clr: #e5e7eb;
+  --scrollbar-track: #f7f9fc;
+  --scrollbar-thumb: #d1d5db;
+  --scrollbar-hover: #9ca3af;
+  --hero-glow-1: rgba(28, 176, 246, 0.05);
+  --hero-glow-2: rgba(88, 204, 2, 0.05);
+}
+
+/* ========================================
+   DARK THEME - Soft Navy
+   ======================================== */
+html.theme-dark {
+  --background: #111b21;
+  --foreground: #f3f4f6;
+  --primary: #1cb0f6;
+  --primary-shadow: #1899d6;
+  --primary-fg: #ffffff;
+  --accent: #58cc02;
+  --accent-shadow: #46a302;
+  --accent-fg: #ffffff;
+  --warning: #ffc800;
+  --warning-shadow: #e5b400;
+  --card: #202f36;
+  --card-fg: #f3f4f6;
+  --muted: #374151;
+  --muted-fg: #9ca3af;
+  --border-clr: #374151;
+  --scrollbar-track: #111b21;
+  --scrollbar-thumb: #374151;
+  --scrollbar-hover: #4b5563;
+  --hero-glow-1: rgba(28, 176, 246, 0.05);
+  --hero-glow-2: rgba(88, 204, 2, 0.05);
+}
+
+/* ========================================
+   HIGH CONTRAST THEME
+   ======================================== */
+html.theme-high-contrast {
+  --background: #000000;
+  --foreground: #ffffff;
+  --primary: #ffff00;
+  --primary-shadow: #ccba00;
+  --primary-fg: #000000;
+  --accent: #00ff00;
+  --accent-shadow: #00cc00;
+  --accent-fg: #000000;
+  --warning: #ffcc00;
+  --warning-shadow: #cc9900;
+  --card: #000000;
+  --card-fg: #ffffff;
+  --muted: #333333;
+  --muted-fg: #ffffff;
+  --border-clr: #ffffff;
+  --scrollbar-track: #000000;
+  --scrollbar-thumb: #ffff00;
+  --scrollbar-hover: #ffffff;
+  --hero-glow-1: transparent;
+  --hero-glow-2: transparent;
+}
+
+/* ========================================
+   BLUE THEME (Accessibility)
+   ======================================== */
+html.theme-blue {
+  --background: #e0f2fe; /* light blue */
+  --foreground: #0369a1; /* dark blue text */
+  --primary: #0284c7;
+  --primary-shadow: #0369a1;
+  --primary-fg: #ffffff;
+  --accent: #0ea5e9;
+  --accent-shadow: #0284c7;
+  --accent-fg: #ffffff;
+  --warning: #f59e0b;
+  --warning-shadow: #d97706;
+  --card: #bae6fd;
+  --card-fg: #0369a1;
+  --muted: #sky-200;
+  --muted-fg: #075985;
+  --border-clr: #7dd3fc;
+  --scrollbar-track: #e0f2fe;
+  --scrollbar-thumb: #7dd3fc;
+  --scrollbar-hover: #38bdf8;
+  --hero-glow-1: transparent;
+  --hero-glow-2: transparent;
+}
+
+/* ========================================
+   BROWN THEME (Accessibility)
+   ======================================== */
+html.theme-brown {
+  --background: #fdf6e3; /* light beige */
+  --foreground: #4e342e; /* brown text */
+  --primary: #8d6e63;
+  --primary-shadow: #5d4037;
+  --primary-fg: #ffffff;
+  --accent: #a1887f;
+  --accent-shadow: #795548;
+  --accent-fg: #ffffff;
+  --warning: #ffb300;
+  --warning-shadow: #fb8c00;
+  --card: #f5eadd;
+  --card-fg: #4e342e;
+  --muted: #d7ccc8;
+  --muted-fg: #5d4037;
+  --border-clr: #d7ccc8;
+  --scrollbar-track: #fdf6e3;
+  --scrollbar-thumb: #d7ccc8;
+  --scrollbar-hover: #bcaaa4;
+  --hero-glow-1: transparent;
+  --hero-glow-2: transparent;
+}
+
+/* ========================================
+   GREEN THEME (Accessibility)
+   ======================================== */
+html.theme-green {
+  --background: #3b5323; /* dark green */
+  --foreground: #a9dfbf; /* light green text */
+  --primary: #a9dfbf;
+  --primary-shadow: #7dcea0;
+  --primary-fg: #3b5323;
+  --accent: #7dcea0;
+  --accent-shadow: #52be80;
+  --accent-fg: #3b5323;
+  --warning: #f1c40f;
+  --warning-shadow: #f39c12;
+  --card: #2e401c;
+  --card-fg: #a9dfbf;
+  --muted: #4a662c;
+  --muted-fg: #c8e6c9;
+  --border-clr: #a9dfbf;
+  --scrollbar-track: #3b5323;
+  --scrollbar-thumb: #a9dfbf;
+  --scrollbar-hover: #7dcea0;
+  --hero-glow-1: transparent;
+  --hero-glow-2: transparent;
+}
+
+/* ========================================
+   FONT SIZE SCALING
+   ======================================== */
+html { font-size: 16px; }
+html.font-sm { font-size: 14px; }
+html.font-lg { font-size: 18px; }
+html.font-xl { font-size: 20px; }
+
+/* Base resets are handled by Tailwind preflight */
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: var(--font-sans), sans-serif;
+}
+
+/* ========================================
+   SCROLLBAR
+   ======================================== */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  border: 2px solid var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
+/* ========================================
+   DUOLINGO STYLE 3D COMPONENTS
+   ======================================== */
+.btn-3d-primary {
+  background-color: var(--primary);
+  color: var(--primary-fg);
+  border-bottom: 4px solid var(--primary-shadow);
+  transition: all 0.1s ease;
+  border-radius: 1rem;
+}
+.btn-3d-primary:active {
+  transform: translateY(4px);
+  border-bottom-width: 0px;
+  margin-bottom: 4px; /* Maintain layout height */
+}
+
+.btn-3d-accent {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  border-bottom: 4px solid var(--accent-shadow);
+  transition: all 0.1s ease;
+  border-radius: 1rem;
+}
+.btn-3d-accent:active {
+  transform: translateY(4px);
+  border-bottom-width: 0px;
+  margin-bottom: 4px;
+}
+
+.btn-3d-secondary {
+  background-color: var(--card);
+  color: var(--foreground);
+  border: 2px solid var(--border-clr);
+  border-bottom: 4px solid var(--border-clr);
+  transition: all 0.1s ease;
+  border-radius: 1rem;
+}
+.btn-3d-secondary:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.glass-card {
+  background-color: var(--card);
+  border: 2px solid var(--border-clr);
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 0 var(--border-clr);
+}
+
+/* ========================================
+   GRADIENT TEXT
+   ======================================== */
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========================================
+   AMBIENT BG
+   ======================================== */
+.ambient-bg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 10% 20%, var(--hero-glow-1) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, var(--hero-glow-2) 0%, transparent 40%);
+  pointer-events: none;
+  transition: background 0.5s ease;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-wiggle { animation: wiggle 2s ease-in-out infinite; }
+.animate-fade-in-up { animation: fade-in-up 0.6s ease-out both; }
+.animation-delay-200 { animation-delay: 0.2s; }
+.animation-delay-400 { animation-delay: 0.4s; }
+.animation-delay-600 { animation-delay: 0.6s; }
